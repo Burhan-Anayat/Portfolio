@@ -1,0 +1,23 @@
+*{
+
+  margin: 0px;
+}
+/* Modern Clean Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base Body Styling */
+body {
+  background-color: #0b0c10;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #ffffff;
+}
+
+/* Remove default blue underline from ALL links */
+a {
+  text-decoration: none !important;
+  color: inherit;
+}

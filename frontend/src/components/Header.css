@@ -1,0 +1,129 @@
+/* HEADER CONTAINER */
+.header-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  background-color: #0b1120;
+  border-bottom: 1px solid #23314d;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-logo a {
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* DESKTOP NAV LINKS */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-item {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.nav-item:hover {
+  color: #38bdf8;
+}
+
+.hire-me-btn {
+  background-color: #0284c7;
+  color: #ffffff;
+  padding: 10px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+}
+
+.hire-me-btn:hover {
+  background-color: #0369a1;
+  transform: translateY(-1px);
+}
+
+/* HAMBURGER BUTTON (DESKTOP PAR HIDDEN HOGA) */
+.hamburger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+}
+
+.hamburger-btn .bar {
+  width: 100%;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* ANIMATION FOR HAMBURGER TO CROSS (X) ICON */
+.bar.open:nth-child(1) {
+  transform: translateY(8.5px) rotate(45deg);
+}
+
+.bar.open:nth-child(2) {
+  opacity: 0;
+}
+
+.bar.open:nth-child(3) {
+  transform: translateY(-8.5px) rotate(-45deg);
+}
+
+/* MOBILE RESPONSIVE MEDIA QUERY */
+@media (max-width: 768px) {
+  .hamburger-btn {
+    display: flex; /* Mobile par 3 lines show hongi */
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #151e32;
+    flex-direction: column;
+    padding: 0;
+    gap: 18px;
+    border-bottom: 1px solid #23314d;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    
+    /* Smooth Dropdown Effect */
+    display: flex;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+  }
+
+  /* Jab 3 lines par click hoga tab dropdown open hoga */
+  .nav-links.active {
+    max-height: 250px;
+    opacity: 1;
+    padding: 20px 0;
+  }
+
+  .hire-me-btn {
+    width: 80%;
+    text-align: center;
+  }
+}
