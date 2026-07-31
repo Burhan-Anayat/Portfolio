@@ -86,8 +86,7 @@ app.post('/api/projects', upload.single('image'), (req, res) => {
   }
 
   const PORT = process.env.PORT || 5000;
-  const imageUrl = `http://localhost:${PORT}/uploads/${req.file.filename}`;
-
+  const imageUrl = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
   const sql = 'INSERT INTO projects (title, category, description, image_url) VALUES (?, ?, ?, ?)';
   db.query(sql, [title, category, description || '', imageUrl], (err, result) => {
     if (err) {
