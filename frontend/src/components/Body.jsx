@@ -20,7 +20,7 @@ const Body = () => {
   const [formMsg, setFormMsg] = useState('');
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/projects')
+    fetch('https://portfolio-production-8370.up.railway.app/api/projects')
       .then(res => res.json())
       .then(data => setProjects(data))
       .catch(err => console.error("Error fetching projects:", err));
@@ -63,7 +63,7 @@ const Body = () => {
     };
 
     try {
-      const res = await fetch('http://localhost:5000/api/client-request', {
+      fetch('https://portfolio-production-8370.up.railway.app/api/client-request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

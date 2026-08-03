@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import './AdminPanel.css';
-
+const API = "https://portfolio-production-8370.up.railway.app";
 const AdminPanel = () => {
   const [activeTab, setActiveTab] = useState('projects');
 
@@ -34,7 +34,7 @@ const AdminPanel = () => {
 
   const fetchProjects = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/projects');
+      const res = await axios.get(`${API}/api/projects`);
       setProjects(res.data);
     } catch (err) {
       console.error('Error fetching projects:', err);
@@ -43,7 +43,7 @@ const AdminPanel = () => {
 
   const fetchClientRequests = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/client-requests');
+      const res = await axios.get(`${API}/api/client-requests`);
       setClientRequests(res.data);
     } catch (err) {
       console.error('Error fetching requests:', err);
@@ -75,7 +75,7 @@ const AdminPanel = () => {
 
     setLoading(true);
     try {
-      await axios.post('http://localhost:5000/api/projects', formData, {
+      await axios.post(`${API}/api/projects`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setMsg({ type: 'success', text: 'Project uploaded successfully!' });
@@ -94,7 +94,7 @@ const AdminPanel = () => {
   const handleDeleteProject = async (id) => {
     if (!window.confirm('Are you sure you want to delete this project?')) return;
     try {
-      await axios.delete(`http://localhost:5000/api/projects/${id}`);
+     await axios.delete(`${API}/api/projects/${id}`);
       setMsg({ type: 'success', text: 'Project deleted successfully!' });
       fetchProjects();
     } catch (err) {
@@ -105,7 +105,7 @@ const AdminPanel = () => {
   const handleDeleteClientRequest = async (id) => {
     if (!window.confirm('Delete this client inquiry permanently?')) return;
     try {
-      await axios.delete(`http://localhost:5000/api/client-requests/${id}`);
+      await axios.delete(`${API}/api/client-requests/${id}`);
       setMsg({ type: 'success', text: 'Client request deleted!' });
       fetchClientRequests();
     } catch (err) {
@@ -126,7 +126,7 @@ const AdminPanel = () => {
 
     setLoading(true);
     try {
-      const res = await axios.post('http://localhost:5000/api/admin/change-password', {
+      const res = await axios.post(`${API}/api/admin/change-password`, {
         currentPassword,
         newPassword
       });
