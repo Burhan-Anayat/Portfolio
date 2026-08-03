@@ -11,7 +11,7 @@ function App() {
     if (!inputPass) return;
 
     try {
-      const res = await fetch('http://localhost:5000/api/admin/login', {
+      fetch('https://portfolio-production-8370.up.railway.app/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password: inputPass })
